@@ -12,6 +12,7 @@ import { MemberCard, ProjectCard } from '../../shared/components/contentCards/co
 import { getPublicMembers, getPublicProjects } from '../../shared/services/contentService';
 import { PublicMember, PublicProject } from '../../shared/types/content';
 import EventsAgenda from '../../shared/components/eventsAgenda/eventsAgenda';
+import { ClubBenefits, ClubApplication } from './clubSections';
 
 function Home() {
   const [projects, setProjects] = useState<PublicProject[]>([]);
@@ -21,13 +22,13 @@ function Home() {
 
   useEffect(() => {
     const controller = new AbortController();
-    Promise.all([getPublicProjects(4, controller.signal), getPublicMembers(4, controller.signal)])
+    Promise.all([getPublicProjects(3, controller.signal), getPublicMembers(3, controller.signal)])
       .then(([projectData, memberData]) => { setProjects(projectData); setMembers(memberData); })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') return;
         setContentError(true);
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, []);
 
@@ -77,13 +78,22 @@ function Home() {
         <EventsAgenda preview />
       </section>
 
+      <ClubBenefits />
+
       <section className='content-preview' aria-labelledby='members-title'>
-        <header className='section-heading'><div><p className='section-kicker'>Quiénes somos</p></div></header>
+        <header className='section-heading'>
+          <h2 className='section-kicker' id='members-title'>Quiénes somos</h2>
+          <Link to='/members'>Todos los miembros <span aria-hidden='true'>→</span></Link>
+        </header>
         {loading && <p className='content-message' role='status'>Cargando miembros…</p>}
         {!loading && contentError && <p className='content-message' role='alert'>No pudimos cargar los miembros en este momento.</p>}
         {!loading && !contentError && members.length === 0 && <p className='content-message'>Aún no hay perfiles públicos.</p>}
-        {members.length > 0 && <div className='content-grid members-grid'>{members.map((member) => <MemberCard key={member.id} member={member} />)}</div>}
+        {members.length > 0 && <div className='content-grid members-grid'>
+          {members.map((member) => <MemberCard key={member.id} member={member} />)}
+          <Link className='club-team-link' to='/members'>Conoce a todo el equipo →</Link>
+        </div>}
       </section>
+      <ClubApplication />
     </main>
   );
 }
