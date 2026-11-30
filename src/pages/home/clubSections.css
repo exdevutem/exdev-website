@@ -18,6 +18,8 @@
 .club-benefits-grid p, .club-panel p { margin: .6rem 0 0; }
 .club-benefits-grid .section-kicker { margin: 0; }
 .club-panel {
+  --club-muted: color-mix(in srgb, var(--text-color) 75%, transparent);
+  --club-secondary: color-mix(in srgb, var(--text-color) 62%, transparent);
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
@@ -27,10 +29,28 @@
   border-radius: 20px;
   background: radial-gradient(120% 160% at 0% 0%, #65428a52, transparent 60%);
 }
-.club-network p { font-size: 1.45rem; line-height: 1.35; max-width: 38ch; }
-.club-network ul { display: grid; gap: .75rem; padding-left: 1.1rem; margin: 0 0 1rem; }
-.club-network li::marker, .club-process li::marker { color: #0097a9; font-weight: 800; }
-.club-network a, .home-page .club-team-link { color: #4fc3d4; font-weight: 700; }
+.club-network { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.club-network p { font-size: 1.45rem; line-height: 1.35; max-width: 38ch; margin-top: .9rem; text-wrap: pretty; }
+.club-network ul { display: grid; gap: 1rem; padding: 0; margin: 0 0 1.4rem; list-style: none; }
+.club-network li {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr);
+  gap: .9rem;
+  color: var(--club-muted);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.club-network li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: .45em;
+  border-radius: 50%;
+  background: #4fc3d4;
+}
+.club-network li:nth-child(2)::before { background: #9a7bc0; }
+.club-network li:nth-child(3)::before { background: #c9a227; }
+.home-page .club-team-link { color: #4fc3d4; font-weight: 700; }
 .home-page .club-team-link {
   display: grid;
   place-items: center;
@@ -40,17 +60,47 @@
   padding: 1.4rem;
 }
 .club-application {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 3rem;
+  padding: 2.8rem 2.6rem;
   margin-bottom: 2rem;
   background: radial-gradient(120% 160% at 0% 100%, #0097a929, transparent 60%);
 }
-.club-application h2 { margin: .8rem 0 0; font-size: 2rem; }
-.club-application .home-action { display: inline-block; margin-top: 1.6rem; }
-.club-process { background: #8080800d; color: var(--text-color); }
-.club-process h3 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
-.club-process ol { display: grid; gap: 1rem; margin: 1rem 0 0; padding-left: 1.5rem; }
-.club-process li p { margin: .15rem 0 0; font-size: .85rem; }
-.club-process .club-deadline { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #7775; font-size: .85rem; }
-.club-deadline time { color: #0097a9; font-weight: 700; }
+.club-application #club-application-title {
+  margin: .8rem 0 0;
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.club-application #club-application-title + p {
+  max-width: 42ch;
+  margin-top: 1rem;
+  color: var(--club-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.club-application .home-action { display: inline-block; margin-top: 1.6rem; padding: 10px 20px; font-size: .9rem; }
+.club-process { padding: 1.6rem 1.7rem; background: #8080800d; color: var(--text-color); }
+.club-process h3 { color: var(--club-secondary); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.club-process ol { display: grid; gap: 1rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.club-process li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: .9rem; font-size: .92rem; }
+.club-step-number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0097a933;
+  color: #7fd3e0;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.club-process li:nth-child(2) .club-step-number { background: #65428a47; color: #b79ad6; }
+.club-process li p { margin: 2px 0 0; color: var(--club-secondary); font-size: .84rem; }
+.club-process .club-deadline { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid #7774; color: var(--club-secondary); font-size: .84rem; }
+.club-deadline time { color: #7fd3e0; font-weight: 700; }
 @media (max-width: 720px) {
   .club-benefits-grid, .club-panel { grid-template-columns: minmax(0, 1fr); }
   .club-panel { gap: 1.5rem; padding: 1.5rem; }

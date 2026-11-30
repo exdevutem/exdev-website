@@ -34,7 +34,6 @@ export function ClubBenefits() {
           <li>Contactos para prácticas y ayudantías</li>
           <li>Veteranos titulados que siguen aportando</li>
         </ul>
-        <a href="#red-del-club">Cómo funciona la red →</a>
       </div>
     </section>
   </>;
@@ -52,11 +51,11 @@ export function ClubApplication() {
       <div className="club-process">
         <h3>Cómo es el proceso</h3>
         <ol>
-          <li><strong>Completas el formulario</strong><p>5–7 minutos, sin carta de motivación</p></li>
-          <li><strong>Conversación corta con el equipo</strong><p>Para conocerte y ver dónde calzas mejor</p></li>
-          <li><strong>Te sumas a un proyecto</strong><p>Con compañeros que te acompañan al partir</p></li>
+          <li><span className="club-step-number" aria-hidden="true">1</span><div><strong>Completas el formulario</strong><p>5–7 minutos, sin carta de motivación</p></div></li>
+          <li><span className="club-step-number" aria-hidden="true">2</span><div><strong>Conversación corta con el equipo</strong><p>Para conocerte y ver dónde calzas mejor</p></div></li>
+          <li><span className="club-step-number" aria-hidden="true">3</span><div><strong>Te sumas a un proyecto</strong><p>Con compañeros que te acompañan al partir</p></div></li>
         </ol>
-        <p className="club-deadline">Cierre de postulaciones · <time dateTime="2026-09-12">12 SEP</time> · Segundo semestre 2026</p>
+        <p className="club-deadline">Cierre de postulaciones: <time dateTime="2026-09-12">12 SEP</time> · Segundo semestre 2026</p>
       </div>
     </section>
   );
