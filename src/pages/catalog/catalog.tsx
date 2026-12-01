@@ -4,12 +4,12 @@ import { PublicMember, PublicProject } from '../../shared/types/content';
 import './catalog.css';
 
 const states = {
-  activo: ['Activo', '#4fc3d4'],
-  planificacion: ['En planificación', '#c9a227'],
-  bloqueado: ['Bloqueado', '#d46b6b'],
-  pausado: ['Pausado', '#c9a227'],
-  completado: ['Completado', '#73c991'],
-  cancelado: ['Cancelado', '#d46b6b'],
+  planificacion: ['En planificación', '#c9a227', 'Se están definiendo objetivos, alcance, tareas, responsables y recursos.'],
+  activo: ['Activo', '#4fc3d4', 'Está en ejecución o funciona de manera continua.'],
+  bloqueado: ['Bloqueado', '#e06666', 'No puede avanzar por una dependencia o recurso faltante.'],
+  pausado: ['Pausado', '#9a9aa8', 'Se detuvo temporalmente y podría retomarse.'],
+  completado: ['Completado', '#6fbf73', 'Alcanzó su objetivo y se cerró correctamente.'],
+  cancelado: ['Cancelado', '#8a8590', 'Se cerró sin completar su objetivo y no continuará.'],
 };
 const groups = [['activo', 'Activos'], ['titulado', 'Titulados'], ['trainee', 'Trainee']];
 const leadershipRoles = new Set(['presidenta', 'presidente', 'vicepresidente', 'vicepresidenta', 'tesorera', 'tesorero', 'secretario', 'secretaria']);
@@ -62,7 +62,8 @@ export default function Catalog({ kind }: { kind: 'projects' | 'members' }) {
       <div className="catalog-filters" role="group" aria-label={projects ? 'Estado del proyecto' : 'Grupo de miembros'}>
         {[['', 'Todos'], ...options].map(([value, label]) => (
           <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
-            {label} · {matching.filter(item => !value || category(item) === value).length}
+            {projects && <Dot color={states[value as PublicProject['estado']]?.[1] ?? '#ddd'} />}
+            {label} <span className="catalog-count">{matching.filter(item => !value || category(item) === value).length}</span>
           </button>
         ))}
       </div>
@@ -88,12 +89,12 @@ export default function Catalog({ kind }: { kind: 'projects' | 'members' }) {
         {results.filter(item => !('roles' in item && leadership.includes(item))).map(item => 'estado' in item ? (
           <button type="button" key={item.id} className="catalog-card" style={{ borderTopColor: states[item.estado][1] }} onClick={() => setSelected(item)}>
             <span className="catalog-card-row">
-              <strong style={{ color: states[item.estado][1] }}>● {states[item.estado][0]}</strong>
-              {item.destacado && <span className="catalog-tag">Destacado</span>}
+              <strong className="catalog-state" style={{ color: states[item.estado][1] }}><Dot color="currentColor" />{states[item.estado][0]}</strong>
+              {item.destacado && <span className="catalog-featured">Destacado</span>}
             </span>
             <strong className="catalog-name">{item.nombre}</strong>
             <span className="catalog-description">{item.descripcion_breve || item.descripcion}</span>
-            <span className="catalog-card-footer">{item.miembros.length} {item.miembros.length === 1 ? 'persona' : 'personas'}{item.fecha_inicio && ` · ${item.fecha_inicio.slice(0, 4)}`}</span>
+            <span className="catalog-card-footer catalog-roster"><span>{item.miembros.slice(0, 4).map(m => <i className="catalog-avatar mini" key={m.id}>{initials(m.nombre)}</i>)} {item.miembros.length} {item.miembros.length === 1 ? 'persona' : 'personas'}</span><small>{period(item)}</small></span>
           </button>
         ) : (
           <button type="button" key={item.id} className="catalog-card" onClick={() => setSelected(item)}>
@@ -113,19 +114,41 @@ export default function Catalog({ kind }: { kind: 'projects' | 'members' }) {
 
 function Details({ item, close }: { item: PublicMember | PublicProject; close: () => void }) {
   return (
-    <dialog className="catalog-detail" aria-labelledby="catalog-detail-title" ref={dialog => { if (dialog && !dialog.open) dialog.showModal(); }} onClose={close}>
+    <dialog className={`catalog-detail drawer ${'estado' in item ? 'project-drawer' : ''}`} aria-labelledby="catalog-detail-title" ref={dialog => { if (dialog && !dialog.open) dialog.showModal(); }} onClose={close} onClick={event => {
+      if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) event.currentTarget.close();
+    }}>
       <form method="dialog"><button type="submit" aria-label="Cerrar detalle">✕</button></form>
-      <h2 id="catalog-detail-title">{item.nombre}</h2>
       {'estado' in item ? <>
-        <p style={{ color: states[item.estado][1] }}>{states[item.estado][0]}</p>
-        <p>{item.descripcion || item.descripcion_breve}</p>
-        {item.fecha_inicio && <p>{item.fecha_inicio.slice(0, 10)} — {item.fecha_fin?.slice(0, 10) || 'Sin fecha de término'}</p>}
-        {item.miembros.length > 0 && <><h3>Equipo</h3><ul>{item.miembros.map(member => <li key={member.id}>{member.nombre}{member.funcion && ` · ${member.funcion}`}</li>)}</ul></>}
+        <strong className="catalog-state" style={{color: states[item.estado][1]}}><Dot color="currentColor" />{states[item.estado][0]}</strong>
+        <h2 id="catalog-detail-title">{item.nombre}</h2>
+        <small>{period(item)}</small>
+        <p className="drawer-hint"><strong style={{color: states[item.estado][1]}}>{states[item.estado][0]}:</strong> {states[item.estado][2]}</p>
+        <p className="drawer-copy">{item.descripcion || item.descripcion_breve}</p>
+        <h3>Equipo · {item.miembros.length}</h3>
+        {item.miembros.map(member => <div className="drawer-row" key={member.id}>
+          <span className="catalog-avatar">{initials(member.nombre)}</span>
+          <div><strong>{member.nombre}</strong><p>{member.funcion}</p></div><small>{period(member)}</small>
+        </div>)}
       </> : <>
-        <p>{item.carrera}{item.anio_ingreso_carrera && ` · desde ${item.anio_ingreso_carrera}`}</p>
-        <p>{item.roles.join(' · ')}</p>
-        {item.especialidades.length > 0 && <ul>{item.especialidades.map(value => <li key={value}>{value}</li>)}</ul>}
+        <div className="drawer-person"><span className="catalog-avatar">{initials(item.nombre)}</span>
+          <div><h2 id="catalog-detail-title">{item.nombre}</h2><b>{item.roles.join(' · ')}</b>
+          <p>{item.carrera}{item.anio_ingreso_carrera && ` · ingreso ${item.anio_ingreso_carrera}`}</p></div></div>
+        <div className="catalog-tags">{item.especialidades.map(value => <span className="catalog-tag" key={value}>{value}</span>)}</div>
+        <h3>Roles en el club</h3>
+        {(item.historial_roles ?? item.roles.map(nombre => ({nombre, estado:'activo', fecha_inicio:null}))).map(role =>
+          <div className="drawer-row" key={role.nombre}><Dot color={role.estado === 'activo' ? '#4fc3d4' : '#8a8590'} /><strong>{role.nombre}</strong><small>{period(role)}</small></div>)}
+        {item.proyectos && <><h3>Proyectos · {item.proyectos.length}</h3>{item.proyectos.map(project =>
+          <div className="drawer-row" key={project.id}><Dot color={states[project.estado][1]} /><div><strong>{project.nombre}</strong><p>{project.funcion}</p></div><small>{period(project)}</small></div>)}</>}
       </>}
     </dialog>
   );
+}
+
+function Dot({ color }: { color: string }) {
+  return <i aria-hidden="true" className="catalog-dot" style={{backgroundColor:color}} />;
+}
+
+function period(record: {fecha_inicio?: string | null; fecha_fin?: string | null}) {
+  const month = (date: string) => new Intl.DateTimeFormat('es-CL', {month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(date));
+  return record.fecha_inicio ? `${month(record.fecha_inicio)} — ${record.fecha_fin ? month(record.fecha_fin) : 'hoy'}` : '';
 }
