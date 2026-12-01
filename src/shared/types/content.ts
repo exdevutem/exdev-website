@@ -1,3 +1,8 @@
+interface Period {
+  fecha_inicio?: string | null;
+  fecha_fin?: string | null;
+}
+
 export interface PublicMember {
   id: string;
   nombre: string;
@@ -5,10 +10,12 @@ export interface PublicMember {
   anio_ingreso_carrera: number | null;
   foto_publica: boolean;
   roles: string[];
+  historial_roles?: (Period & { nombre: string; estado: string })[];
+  proyectos?: (Period & Pick<PublicProject, 'id' | 'nombre' | 'estado'> & { funcion: string | null })[];
   especialidades: string[];
 }
 
-export interface ProjectMember {
+export interface ProjectMember extends Period {
   id: string;
   nombre: string;
   funcion: string | null;
