@@ -167,7 +167,8 @@ const handleEdadChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
 //rut//
 const handleRutChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  let raw = e.target.value.replace(/\D/g, '');
+  let raw = e.target.value.toUpperCase().replace(/[^0-9K]/g, '');
+  if (raw.includes('K') && !/^\d{1,8}K$/.test(raw)) return;
   if (raw.length > 9) raw = raw.slice(0, 9);
   let formatted = raw.length > 1
     ? raw.slice(0, raw.length - 1) + '-' + raw.slice(-1)
@@ -230,7 +231,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   if (!rut.trim()) {
     nuevosErrores["rut"] = "Debes ingresar tu RUT";
   } else if (!rutRegex.test(rut)) {
-    nuevosErrores["rut"] = "Formato inválido. Ejemplo: 20.123.456-7";
+    nuevosErrores["rut"] = "Ingresa tu RUT con su dígito verificador (0–9 o K).";
   }
 
   // Edad
