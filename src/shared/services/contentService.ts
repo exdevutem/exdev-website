@@ -3,6 +3,9 @@ import { PublicMember, PublicProject } from '../types/content';
 
 interface ApiCollection<T> { data: T[]; }
 
+export const getPublicSpecialties = (signal: AbortSignal) =>
+  getCollection<{ id: string; nombre: string }>('/specialties/public', signal);
+
 export async function getPublicCatalog(kind: 'projects' | 'members', signal: AbortSignal) {
   const records = new Map<string, PublicMember | PublicProject>();
   const limit = 100;

@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import Modal from './components/modal/modal'; // sube un nivel y entra a la carpeta modal
 import { useEffect } from "react";   // si no lo tienes ya
 import { postularUsuario } from './services/applyService';
+import { getPublicSpecialties } from '../../shared/services/contentService';
 
 const preguntas = [
   {
@@ -118,28 +119,22 @@ const [disponibilidad, setDisponibilidad] = useState("");
 
  // Áreas seleccionadas
   const [areasSeleccionadas, setAreasSeleccionadas] = useState<string[]>([]);
-  const areas = [
-  "Frontend",
-  "Backend",
-  "Aplicaciones móviles",
-  "Robótica",
-  "Inteligencia Artificial",
-  "Diseño",
-  "Videojuegos",
-  "UX/UI",
-  "Fotografía",
-  "Desarrollo web",
-  "Machine Learning",
-  "Base de datos",
-  "Modelado 3D",
-  "Ilustración",
-  "Carpintería",
-  "Community Manager",
-  "Electrónica",
-  "Edición de video",
-  "Ciberseguridad",
-  "Otro",
-  ];
+  const [areas, setAreas] = useState<string[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setCatalogStatus('loading');
+    getPublicSpecialties(controller.signal).then(rows => {
+      if (controller.signal.aborted) return;
+      const names = rows.map(row => row.nombre).filter(name => name.trim().toLowerCase() !== 'otro');
+      setAreas([...names, 'Otro']);
+      setCatalogStatus('ready');
+    }).catch(() => {
+      if (!controller.signal.aborted) setCatalogStatus('error');
+    });
+    return () => controller.abort();
+  }, [attempt]);
 
 const selectCarrera = (valor: string) => setCarrera(valor);
 const selectAnioIngreso = (valor: string) => setAnioIngreso(valor);
@@ -622,10 +617,12 @@ const obtenerCampusDesdeCarrera = (nombreCarrera: string): string => {
             {/* Campo 8 */}
             <label>8. ¿En qué áreas te interesa participar o aprender?</label>
                 <div ref={refs.areas} className="areas-container">
-                {areas.map((area, i) => {
+                {catalogStatus === 'loading' && <p role="status">Cargando especialidades…</p>}
+                {catalogStatus === 'error' && <p role="alert">No pudimos cargar las especialidades. <button type="button" onClick={() => setAttempt(value => value + 1)}>Reintentar</button></p>}
+                {areas.map(area => {
                     const selected = areasSeleccionadas.includes(area);
                     return (
-                    <label key={i} className={`area-chip ${selected ? "selected" : ""}`}>
+                    <label key={area} className={`area-chip ${selected ? "selected" : ""}`}>
                         <input
                         type="checkbox"
                         checked={selected}
