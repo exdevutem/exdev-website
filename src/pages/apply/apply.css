@@ -1,556 +1,960 @@
-/* ===============================
-   RESET Y ESTILOS GENERALES
-================================= */
-* {
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
+
+/* =========================================
+   EXDEV - FORMULARIO DE POSTULACIÓN
+   Diseño renovado
+========================================= */
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-soft: rgba(139, 92, 246, 0.12);
+
+  --background: #0C030E;
+  --card: #1b1b20;
+  --input: #24242b;
+  --surface: #202027;
+
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border: #35353e;
+  --error: #f87171;
+  --success: #65428a;
+
+  --radius: 14px;
+  --radius-small: 9px;
+
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+  --transition: 0.25s ease;
 }
 
-.form-field {
-  margin-bottom: 1.5rem;
+/* MODO CLARO */
+
+body.light {
+  color-scheme: light;
+
+  --primary: #179edd;
+  --primary-hover: #087fb8;
+  --primary-soft: rgba(23, 158, 221, 0.10);
+
+  --background: #f4f6f9;
+  --card: #ffffff;
+  --input: #ffffff;
+  --surface: #f5f7fa;
+
+  --text: #24242b;
+  --text-secondary: #626875;
+  --text-muted: #8b929e;
+
+  --border: #e0e4eb;
+  --error: #dc2626;
+  --success: #0097a9;
+
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  color: #eee; /* color por defecto texto */
-  line-height: 1.5;
-  transition: background-color 0.3s, color 0.3s;
+  font-family: "Inter", sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
 }
 
-body.light {
-  background-color: #f5f5f5;
-  color: #333; /* color por defecto texto en claro */
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
-main.contenido {
-  max-width: 900px;
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.contenido {
+  width: 100%;
+  min-height: 100vh;
+
+  max-width: 1000px;
+
   margin: 0 auto;
-  padding: 2rem;
-  transition: background-color 0.3s, color 0.3s;
+  padding: 80px 24px 50px;
 }
 
-/* ===============================
-   HEADER FORMULARIO
-================================= */
-.form-header h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  color: #eee;
-}
-
-body.light .form-header h2 {
-  color: #333;
-}
-
-p {
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  color: #aaa;
-}
-
-body.light p {
-  color: #555;
-}
-
-/* ===============================
-   UNIFICAR COLORES DE TÍTULOS Y PÁRRAFOS
-================================= */
-.form-header h2,
-.questions h2,
-.questions h3,
-.questions__paragraph {
-  color: #aaa; /* modo oscuro */
-}
-
-body.light .form-header h2,
-body.light .questions h2,
-body.light .questions h3,
-body.light .questions__paragraph {
-  color: #555; /* modo claro */
-}
-
-/* ===============================
-   TITULOS Y PÁRRAFOS
-================================= */
-/* Encabezados del formulario y otros títulos importantes */
-.form-header h2,
-.questions__paragraph {
-  color: #aaa; /* modo oscuro */
-  margin-bottom: 1rem;
-}
-
-body.light .form-header h2,
-body.light .questions__paragraph {
-  color: #555; /* modo claro */
-}
-
-/* Párrafos generales */
-p {
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  color: inherit; /* hereda el color del body */
-}
-
-/* ===============================
-   CENTRADO DE HEADER Y QUESTIONS
-================================= */
-.form-header,
-.questions {
-  text-align: center; /* centra todo dentro del bloque */
-  margin-bottom: 1.5rem; /* separa del siguiente contenido */
-}
-
-.form-header h2,
-.questions h2 {
-  margin-bottom: 0.5rem; /* espacio entre título y párrafo */
-}
-
-.form-header p,
-.questions p {
-  margin: 0; /* elimina margen extra del párrafo */
-}
-
-.questions__paragraph {
-  margin-bottom: 2rem; /* espacio entre párrafo y preguntas */
-}
-
-.questions__container {
-  margin-top: 1rem; /* separa el bloque de preguntas del título/párrafo */
-}
-
-/* ===============================
-   FORMULARIO EN CUADRO
-================================= */
-.formulario-card {
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
 
 .form-card {
-  background-color: #1e1e1e; /* fondo oscuro */
-  color: inherit; /* hereda color de body */
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   width: 100%;
-  max-width: 800px;
-  transition: background-color 0.3s, color 0.3s;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
-body.light .form-card {
-  background-color: #fff;
-  color: inherit;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+/* =========================================
+   HEADER
+========================================= */
+
+.form-header {
+  position: relative;
+
+  padding: 42px 42px 36px;
+
+  border-bottom: 1px solid var(--border);
 }
 
-
-/* ===============================
-   INPUTS Y TEXTAREA
-================================= */
-input[type="text"],
-textarea {
-  width: 100%;
-  padding: 0.6rem 0.8rem;
-  margin: 0.4rem 0 1.2rem 0;
-  border: 1px solid #444;
-  border-radius: 8px;
-  font-size: 1rem;
-  background-color: #1e1e1e;
-  color: #eee;
-  transition: all 0.3s;
-  resize: none;
+.form-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
-body.light input[type="text"],
-body.light textarea {
-  background-color: #fff;
-  color: #333;
-  border: 1px solid #ccc;
+.brand-name {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--primary);
 }
 
-input[type="text"]:focus,
-textarea:focus {
-  outline: none;
-  border-color: #8e44ad;
-  box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+.brand-label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-.campo-ayuda {
-  font-style: italic;      /* cursiva */
-  margin-top: 2px;         /* para que esté pegado al label */
-  margin-bottom: 6px;      /* un pequeño espacio antes del input */
+.form-tag {
+  position: absolute;
+
+  top: 45px;
+  right: 42px;
+
+  padding: 6px 12px;
+
+  border-radius: 30px;
+
+  color: var(--primary);
+  background: var(--primary-soft);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-
-
-/* ===============================
-   BOTONES
-================================= */
-/* Solo botón enviar */
-.btn-enviar {
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.3s;
-  margin: 1rem auto 0 auto; /* top auto bottom auto left/right auto */
-  display: block;
+.form-intro {
+  margin-top: 42px;
+  max-width: 650px;
 }
 
-body.light .btn-enviar:hover {
-  background-color: #1d4ed8; /* azul oscuro */
+.intro-eyebrow {
+  color: var(--primary);
+
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-/* Botones genéricos, como selector-btn */
-button.selector-btn {
-  width: 100%;
+.form-intro h1 {
+  margin-top: 12px;
+  margin-bottom: 12px;
+
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  line-height: 1.15;
+
+  font-weight: 800;
+  letter-spacing: -1.2px;
+
+  color: var(--text);
+}
+
+.form-intro p {
+  max-width: 600px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.time-estimate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   PROGRESO
+========================================= */
+
+.progress-section {
+  padding: 30px 42px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.6rem 0.8rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  color: #333;
-  transition: background-color 0.3s;
-  cursor: pointer;
+
+  margin-bottom: 12px;
+
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
-button.selector-btn:hover {
-  background-color: #eee; /* color de hover distinto */
+.progress-info strong {
+  color: var(--primary);
+  font-weight: 700;
 }
 
-/* Modo claro */
-body.light .btn-enviar {
-  background-color: #179edd;
-  color: white;
+.progress-track {
+  width: 100%;
+  height: 7px;
+
+  background: var(--surface);
+
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-/* Botón enviar en modo oscuro */
-body:not(.light) .btn-enviar {
-  background-color: #7c3aed; /* morado */
+.progress-fill {
+  height: 100%;
+
+  background: var(--primary);
+
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
 }
 
-body:not(.light) .btn-enviar:hover {
-  background-color: #6d28d9; /* morado más oscuro */
+/* =========================================
+   INDICADORES DE PASOS
+========================================= */
+
+.step-indicators {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+
+  margin-top: 24px;
 }
 
-body.light button.selector-btn {
-  background-color: #fff;
-  color: #333;
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  color: var(--text-muted);
+
+  transition: color var(--transition);
 }
 
-body:not(.light) button.selector-btn {
-  background-color: #1e1e1e;
-  color: #eee;
-  border: 1px solid #444;
+.step-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
-/* Botón Seleccionar meme - Modo oscuro */
-.btn-meme {
-  background-color: #444;
-  color: #eee;
-  border: 1px solid #666;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.3s;
+.step-name {
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
-.btn-meme:hover {
-  background-color: #555;
+.step-indicator.active {
+  color: var(--primary);
 }
 
-/* Botón Seleccionar meme - Modo claro */
-body.light .btn-meme {
-  background-color: #f5f5f5;
-  color: #333;
-  border: 1px solid #ccc;
+.step-indicator.active .step-number {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
-body.light .btn-meme:hover {
-  background-color: #e5e5e5;
+.step-indicator.completed {
+  color: var(--success);
 }
 
-/* ===============================
-   SELECTORES PERSONALIZADOS
-================================= */
-.custom-list {
-  list-style: none;
-  border: 1px solid #444;
-  border-radius: 8px;
-  margin-top: 0.5rem;
-  max-height: 200px;
-  overflow-y: auto;
-  background-color: #1e1e1e;
-  padding: 0.5rem;
-  transition: all 0.3s;
+.step-indicator.completed .step-number {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
 }
 
-/* Modo claro */
-body.light .custom-list {
-  background-color: #fff; /* blanco */
-  border: 1px solid #ccc;
+/* =========================================
+   CONTENIDO DE LOS PASOS
+========================================= */
+
+.step-content {
+  padding: 40px 42px;
 }
 
-/* Modo oscuro (body no tiene .light) */
-body:not(.light) .custom-list {
-  background-color: #1f1f1f; /* gris oscuro */
-  border: 1px solid #555;
+.step-heading {
+  margin-bottom: 32px;
 }
 
-/* Estilo común a ambas */
-.custom-list li {
-  padding: 0.5rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.step-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  color: var(--primary);
 }
 
-/* Modo claro */
-body.light .custom-list li:not(:has(ul)):hover {
-  background-color: #179edd; /* azul suave */
+.step-heading h2 {
+  margin-top: 8px;
+
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+
+  color: var(--text);
 }
 
-/* Modo oscuro */
-body:not(.light) .custom-list li:not(:has(ul)):hover {
-  background-color: #7c3aed; 
+.step-heading p {
+  margin-top: 5px;
+
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
-.custom-list strong {
-  display: block;
-  margin-bottom: 0.3rem;
+/* =========================================
+   GRID DE CAMPOS
+========================================= */
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 26px 22px;
 }
 
-/* ===============================
-   ÁREAS DE INTERÉS (CHIPS)
-================================= */
-/* Contenedor vertical */
-.areas-container {
+.single-column {
+  grid-template-columns: 1fr;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+
+  min-width: 0;
 }
 
-/* Cada opción */
+.form-field label,
+.field-heading label,
+.other-field label {
+  margin-bottom: 9px;
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.form-field label span,
+.field-heading label span,
+.other-field label span {
+  color: var(--primary);
+}
+
+/* =========================================
+   INPUTS Y SELECTORES
+========================================= */
+
+.form-field input,
+.form-field textarea,
+.form-field select,
+.other-field input {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  background: var(--input);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  font-size: 0.92rem;
+
+  outline: none;
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder,
+.other-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus,
+.other-field input:focus {
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.form-field select option,
+.form-field select optgroup {
+  background: var(--card);
+  color: var(--text);
+}
+
+.form-field textarea {
+  min-height: 125px;
+
+  resize: vertical;
+
+  line-height: 1.7;
+}
+
+.field-help {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.79rem;
+  line-height: 1.6;
+}
+
+.character-counter {
+  margin-top: 6px;
+
+  text-align: right;
+
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+/* =========================================
+   ÁREAS DE INTERÉS
+========================================= */
+
+.field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-heading label {
+  margin-bottom: 0;
+}
+
+.selection-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 43px;
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  color: var(--primary);
+  background: var(--primary-soft);
+
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
 .area-chip {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 11px;
+
+  padding: 12px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  background: var(--input);
+
+  color: var(--text-secondary);
+
+  font-size: 0.82rem;
+  font-weight: 500;
+
   cursor: pointer;
-  position: relative;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
 }
 
-/* Ocultar checkbox real */
-.area-chip input[type="checkbox"] {
+.area-chip:hover:not(.disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.area-chip.selected {
+  border-color: var(--primary);
+
+  background: var(--primary-soft);
+
+  color: var(--text);
+}
+
+.area-chip.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.area-chip input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+}
+
+.custom-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  border: 1.5px solid var(--text-muted);
+  border-radius: 5px;
+
+  color: white;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  transition: var(--transition);
+}
+
+.area-chip.selected .custom-check {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.area-chip:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.other-field {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 20px;
+}
+
+/* =========================================
+   ERRORES
+========================================= */
+
+.error {
+  margin-top: 7px;
+
+  color: var(--error);
+
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 42px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border);
+}
+
+.btn-primary,
+.btn-secondary {
+  min-height: 47px;
+
+  padding: 11px 22px;
+
+  border-radius: 9px;
+
+  font-size: 0.88rem;
+  font-weight: 700;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.btn-primary {
+  border: 1px solid var(--primary);
+
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--text-muted);
+}
+
+.btn-submit {
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.btn-submit span {
+  margin-left: 8px;
+}
+
+.required-note {
+  margin-top: 15px;
+
+  color: var(--text-muted);
+
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq-section {
+  padding: 38px 42px;
+
+  border-top: 1px solid var(--border);
+}
+
+.faq-heading {
+  margin-bottom: 24px;
+}
+
+.faq-heading h2 {
+  margin-top: 8px;
+
+  font-size: 1.55rem;
+  font-weight: 750;
+
+  color: var(--text);
+}
+
+.faq-heading p {
+  margin-top: 5px;
+
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 19px 0;
+
+  color: var(--text);
+
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
   display: none;
 }
 
-/* Cuadradro al lado del texto (base sin color) */
-.area-chip::before {
-  content: "";
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 7px;
-  background-color: transparent;
+.faq-arrow {
   flex-shrink: 0;
-  transition: background-color 0.2s, border-color 0.2s;
+
+  color: var(--primary);
+
+  font-size: 1.5rem;
+
+  transition: transform var(--transition);
 }
 
-/* Modo claro: borde y relleno celeste */
-body.light .area-chip::before {
-  border: 2px solid #179edd;
-}
-body.light .area-chip.selected::before {
-  background-color: #179edd;
-  border-color: #179edd;
+.faq-item[open] .faq-arrow {
+  transform: rotate(180deg);
 }
 
-
-/* Modo oscuro (body no tiene .light) */
-body:not(.light) .area-chip::before {
-  border: 2px solid #7c3aed; /* morado */
-}
-body:not(.light) .area-chip.selected::before {
-  background-color: #7c3aed;
-  border-color: #7c3aed;
+.faq-answer {
+  padding: 0 30px 20px 0;
 }
 
-/* Texto normal */
-.chip-text {
-  font-size: 0.95rem;
-  color: inherit;
+.faq-answer p {
+  color: var(--text-secondary);
+
+  font-size: 0.86rem;
+  line-height: 1.8;
 }
 
+/* =========================================
+   FOOTER
+========================================= */
 
-/* ===============================
-   DROPZONE / SUBIDA DE ARCHIVOS
-================================= */
-.drop-zone {
-  border: 2px dashed #444;
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-  margin: 1rem 0;
-  cursor: pointer;
-  background-color: #1e1e1e;
-  color: #eee;
-  transition: all 0.3s;
-}
-
-.drop-zone:hover {
-  background-color: #333;
-}
-
-body.light .drop-zone {
-  background-color: #f0f5ff;
-  border: 2px dashed #1d4ed8;
-  color: #333;
-}
-
-body.light .drop-zone:hover {
-  background-color: #e0e7ff;
-}
-
-.preview-files {
+.form-footer {
   display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 20px 42px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--text-muted);
+
+  font-size: 0.72rem;
 }
 
-
-/* ===============================
-   PREGUNTAS FRECUENTES (ACCORDION)
-================================= */
-
-/* Variables de colores para modo light y dark */
-:root {
-  --faq-text-light: #444;
-  --faq-text-dark: #ccc;
-  --arrow-light: #000;
-  --arrow-dark: #fff;
-  --border-color-light: #ccc;
-  --border-color-dark: #666;
-  --faq-background-light: #fff;
-}
-
-/* Contenedor */
-.questions {
-  margin-top: 3rem;
-  background-color: var(--faq-background-light);
-}
-
-body:not(.light) .questions {
-  background-color: var(--faq-background-dark);
-}
-
-.questions__paragraph {
-  margin-bottom: 1rem;
-  color: var(--faq-text-dark);
-}
-
-body.light .questions__paragraph {
-  color: var(--faq-text-light);
-}
-
-/* Cada pregunta */
-.question {
-  border-bottom: 1px solid var(--border-color-dark);
-  padding: 0.5rem 0;
-  cursor: pointer;
-}
-
-body.light .question {
-  border-bottom: 1px solid var(--border-color-light);
-}
-
-/* Header de la pregunta */
-.question__header {
-  font-size: 1.3rem;
-  font-weight: 300;
-  line-height: 1.4;
-  color: inherit;
-    display: flex;
-  justify-content: space-between; /* separa texto y flecha */
-  align-items: center;            /* centra verticalmente la flecha con el texto */
-  cursor: pointer;
-}
-
-/* Flecha */
-.arrow-icon {
-  fill: var(--arrow-dark);
-  transition: transform 0.3s ease, fill 0.3s ease;
-  cursor: pointer;
-}
-
-body.light .arrow-icon {
-  fill: var(--arrow-light);
-}
-
-.arrow-icon.open {
-  transform: rotate(90deg);
-}
-
-/* Contenido de la pregunta */
-.question__content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease, color 0.3s;
-  padding: 0 0.5rem;
-  color: var(--faq-text-dark);
-}
-
-body.light .question__content {
-  color: var(--faq-text-light);
-}
-
-/* Cuando está abierta */
-.question.open .question__content {
-  max-height: 999px; /* suficiente para respuestas largas */
-  padding: 0.5rem 0.5rem;
-}
-
-/* Párrafos dentro del contenido */
-.question__content p {
-  margin: 0.5rem 0;
-  line-height: 1.5;
-}
-
-
-
-
-/* ===============================
-   MENSAJE DE ERROR
-================================= */
-p[style*="color: red"] {
-  font-size: 0.9rem;
-  margin-top: -0.5rem;
-  margin-bottom: 1rem;
-}
-
-/* ===============================
+/* =========================================
    RESPONSIVE
-================================= */
-@media (max-width: 600px) {
-  main.contenido {
-    padding: 1rem;
+========================================= */
+
+@media (max-width: 700px) {
+
+  .contenido {
+    padding: 30px 14px;
   }
 
-  .selector-btn {
-    font-size: 0.95rem;
+  .form-card {
+    border-radius: 15px;
   }
+
+  .form-header {
+    padding: 28px 22px;
+  }
+
+  .form-tag {
+    top: 30px;
+    right: 22px;
+
+    font-size: 0.58rem;
+  }
+
+  .brand-name {
+    font-size: 1.45rem;
+  }
+
+  .brand-label {
+    font-size: 0.53rem;
+  }
+
+  .form-intro {
+    margin-top: 35px;
+  }
+
+  .form-intro h1 {
+    font-size: 2rem;
+  }
+
+  .form-intro p {
+    font-size: 0.88rem;
+  }
+
+  .progress-section {
+    padding: 25px 22px;
+  }
+
+  .step-indicators {
+    gap: 7px;
+  }
+
+  .step-indicator {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .step-name {
+    font-size: 0.66rem;
+  }
+
+  .step-content {
+    padding: 30px 22px;
+  }
+
+  .step-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .fields-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .areas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-section {
+    padding: 30px 22px;
+  }
+
+  .form-footer {
+    padding: 18px 22px;
+  }
+
 }
 
-/* ERROR MENSAJE*/
-body.light .error,
-body:not(.light) .error {
-  color: red;
-  font-size: 0.9rem;
-  margin-top: 5px;
+@media (max-width: 380px) {
+
+  .contenido {
+    padding: 15px 8px;
+  }
+
+  .form-tag {
+    padding: 5px 7px;
+    font-size: 0.52rem;
+  }
+
+  .step-name {
+    font-size: 0.58rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -1,34 +1,104 @@
-h1{
-    font-size: 2rem;
-    
-    color: #65428A;
-    margin: 0;
-    background: linear-gradient(to right, #65428A, #0097A9);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 
-  
-    background-clip: text;
-    color: transparent;
+/* ========================================
+   1. VARIABLES Y TEMA
+======================================== */
 
-    font-weight: bold;
+:root {
+  color-scheme: light dark;
+
+    --social-color: light-dark(#1e1e1e, #FFFFFF);
+  --social-hover: light-dark(#0097A9, #9B70C9);
+
+  --color-primary: #65428A;
+  --color-secondary: #0097A9;
+  --color-accent: #4fc3d4;
+
+  --color-text: light-dark(#333333, #DDDDDD);
+  --color-muted: light-dark(#555555, #AAAAAA);
+  --color-border: light-dark(
+    rgba(0, 0, 0, 0.18),
+    rgba(255, 255, 255, 0.18)
+  );
+  --color-surface-border: light-dark(
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.10)
+  );
+
+  --color-button-text: #f1f1f1;
+  --gradient-primary: linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+
+  --radius-default: 12px;
+  --transition-default: 0.2s ease;
 }
 
-.home-page{
-    padding: 0 5% 5rem;
+
+/* ========================================
+   2. ESTILOS GENERALES
+======================================== */
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* ========================================
+   3. HOME Y PRESENTACIÓN
+======================================== */
+
+.home-page {
+  padding: 0 5% 5rem;
+}
+
+.presentation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+
+  min-height: 100dvh;
+  padding: 2rem;
+}
+
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: calc(100dvh - 140px);
+  padding-bottom: 2rem;
 }
 
 .club-presentation .text h1 {
   padding-top: 0;
 }
 
+
+/* ========================================
+   4. TEXTOS Y ENCABEZADOS
+======================================== */
+
 .home-eyebrow {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+
   width: fit-content;
   margin-bottom: 0.6rem;
-  color: #0097A9;
+
+  color: var(--color-secondary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -39,30 +109,58 @@ h1{
   content: '';
   width: 22px;
   height: 1px;
-  background: #0097A9;
+  background: var(--color-secondary);
 }
+
+.home-subtitle {
+  margin: 0.6rem 0 0;
+  color: var(--color-text);
+  font-size: 1.17rem;
+  font-weight: 600;
+}
+
+.section-kicker {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   5. BOTONES Y ACCIONES
+======================================== */
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+
   margin-top: 1.4rem;
 }
 
 .home-action {
   display: inline-flex;
   align-items: center;
+
   padding: 8px 16px;
   border-radius: 10px;
+
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
-  transition: filter 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  transition:
+    filter var(--transition-default),
+    border-color var(--transition-default),
+    color var(--transition-default);
 }
 
 .home-action-primary {
-  color: #0C030E;
-  background: linear-gradient(to right, #65428A, #0097A9);
+  color: var(--color-button-text);
+  background: var(--gradient-primary);
 }
 
 .home-action-primary:hover {
@@ -70,41 +168,49 @@ h1{
 }
 
 .home-action-secondary {
-  color: #DDDDDD;
   padding-inline: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.home-subtitle {
-  margin: .6rem 0 0;
-  color: var(--text-color);
-  font-size: 1.17rem;
-  font-weight: 600;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .home-action-secondary:hover {
-  color: #7fd3e0;
-  border-color: #0097A9;
+  color: light-dark(#0097A9, #9B70C9);
+  border-color: light-dark(#0097A9, #9B70C9);
 }
 
-.presentation{
-    min-height: calc(100dvh - 0px);
-    display: flex;
-    flex-direction: column;
-  justify-content: center;
+
+/* ========================================
+   6. REDES SOCIALES
+======================================== */
+
+.social-icons {
+  display: flex;
   align-items: center;
-  gap: 6rem;
-  padding: 2rem;
-  
-  flex: 1;
+  gap: 1.3rem;
 
+  width: 100%;
+  margin-top: 1.5rem;
+  padding-top: 0.3rem;
+
+  opacity: 0;
+  animation: slideInRight 1s ease-out forwards;
 }
-.social-icons{ 
-    width: 100%;
-    padding-top: 1rem;
-    display: flex;
-    gap: 1rem;   
-    opacity: 0;
+
+/* Redes sociales */
+.social-icons a {
+  display: inline-flex;
+  color: var(--social-color);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.social-icons a:hover {
+  color: var(--social-hover);
+  transform: translateY(-3px);
+}
+
+.social-icons svg,
+.social-icons svg path {
+  fill: currentColor;
 }
 
 .social-icons.show {
@@ -113,144 +219,191 @@ h1{
   pointer-events: auto;
 }
 
-
-.social-icon{
-    height: 25px;
-    width: 25px;
-}
-.social-icon.instagram{
-    transform: scale(0.9);
+.social-icon {
+  width: 25px;
+  height: 25px;
 }
 
-.home-intro {
-  min-height: calc(100dvh - 140px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-bottom: 2rem;
+.social-icon.instagram {
+  transform: scale(0.9);
 }
 
 
+/* ========================================
+   7. GALERÍA
+======================================== */
 
 .gallery {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 2rem;
-  flex-wrap: nowrap;
-  overflow-x: auto;
+
+  overflow: hidden;
   padding: 1rem 0;
+
   opacity: 0;
   animation-fill-mode: forwards;
-  overflow-x: hidden;
 }
+
 .gallery.show {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
+
 .gallery img {
-  
-  border-radius: 12px;
-  height: 200px;
-  width: auto;
-  aspect-ratio: 16/11;
-  object-fit: cover;
   flex-shrink: 0;
+
+  width: auto;
+  height: 200px;
+  aspect-ratio: 16 / 11;
+
+  border-radius: var(--radius-default);
+  object-fit: cover;
+
   transition: transform 0.3s ease;
 }
 
-.content-preview { padding: 3rem 5% 1rem; }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.section-heading h2 { margin: .35rem 0 0; }
+
+/* ========================================
+   8. CONTENIDO Y PREVISUALIZACIONES
+======================================== */
+
+.content-preview {
+  padding: 3rem 5% 1rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0.35rem 0 0;
+}
+
 .section-heading > a,
-.section-heading > a span { color: #4fc3d4; font-size: .85rem; font-weight: 700; text-decoration: none; }
-.section-kicker { margin: 0; color: #0097A9; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.content-message { padding: 1.5rem; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; text-align: center; }
-@media (max-width: 1330px) {
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    justify-items: center;
-    gap: 1.5rem;
-    overflow: hidden;
-    padding: 2rem 0;
-  }
-
-  .gallery img {
-    max-width: 100%;
-    width: auto;
-    max-height: 200px;
-    height: auto;
-  }
-
+.section-heading > a span {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-@media (max-width: 600px){
-    .gallery {
-    grid-template-columns: repeat(1, 1fr);
-    
-  }
-  .section-heading { align-items: flex-start; flex-direction: column; }
+.content-message {
+  padding: 1.5rem;
+
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-default);
+
+  color: var(--color-text);
+  text-align: center;
 }
 
 
-@media(min-height:1100px){
-  .presentation{
-     min-height: max-content;
-     height: 1100px;
-  }
-}
-
-
+/* ========================================
+   9. ANIMACIONES
+======================================== */
 
 @keyframes slideInLeft {
-  0% {
+  from {
     opacity: 0;
     transform: translateX(-60px);
   }
-  100% {
+
+  to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes slideInRight {
-  0% {
+  from {
     opacity: 0;
     transform: translateX(60px);
   }
-  100% {
+
+  to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes fadeInUp {
-  0% {
+  from {
     opacity: 0;
     transform: translateY(40px);
   }
-  100% {
+
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-.social-icons{
-    animation: slideInRight 1s ease-out forwards;
-}
+
 .fade-in-left {
   animation: slideInLeft 1s ease-out forwards;
 }
+
 .fade-in-right {
   animation: slideInRight 1s ease-out forwards;
 }
+
 .fade-in-bottom {
   animation: fadeInUp 1s ease-out forwards;
 }
+
 .delay-1 {
   animation-delay: 0.4s;
 }
+
 .delay-2 {
   animation-delay: 1.5s;
 }
 
+
+/* ========================================
+   10. RESPONSIVE
+======================================== */
+
+@media (max-width: 1330px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    gap: 1.5rem;
+
+    overflow: hidden;
+    padding: 2rem 0;
+  }
+
+  .gallery img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (min-height: 1100px) {
+  .presentation {
+    min-height: max-content;
+    height: 1100px;
+  }
+}

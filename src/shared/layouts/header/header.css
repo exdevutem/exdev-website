@@ -1,16 +1,17 @@
-.header{
-    
-    background-color: none;
-    height: 40px;
-    padding: 10px;
+.header {
+    background-color: transparent;
+    min-height: 70px;
+    padding: 15px 10px;
+    box-sizing: border-box;
+
     width: 100%;
     max-width: 1440px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    justify-self: center;
-    
-    
+
+    margin: 20px auto 0;
 }
 
 .nav{
@@ -89,23 +90,31 @@ body.light .theme-switch .switch-thumb{
   transform: translateX(32px); 
 }
 
-
 @media (max-width: 1000px) {
-  
-  .logo-container{
-    padding-left: 2rem;
-  }
-  .nav{
-    padding-right: 2rem;
-  }
+    .logo-container {
+        padding-left: 2rem;
+    }
+
+    .nav {
+        padding-right: 2rem;
+        margin-left: 25px;
+        gap: 1rem;
+    }
 }
 
 @media (max-width: 450px) {
-  .nav{
-    padding-right: 0.5rem;
-    gap: 0.5rem;
-  }
-  .logo-container{
-    padding-left: 0.5rem;
-  }
+    .nav {
+        padding-right: 0.5rem;
+        margin-left: 15px;
+        gap: 0.5rem;
+    }
+
+    .logo-container {
+        padding-left: 0.5rem;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
 }
+

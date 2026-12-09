@@ -1,28 +1,50 @@
+
 import React from "react";
-import "./modal.css";
+import "./Modal.css";
 
 interface ModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    //selectedMedia: string;
-    title: string;
-    message: string;
-    isSuccess: boolean;
+  isOpen: boolean;
+  onClose: () => void;
+  selectedMedia: string;
 }
 
-const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, message, isSuccess }) => {
+const Modal: React.FC<ModalProps> = ({
+  isOpen,
+  onClose,
+  selectedMedia,
+}) => {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <span className="close-icon" onClick={onClose}>
+    <div className="modal-overlay" onClick={onClose}>
+      <div
+        className="modal-content"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="close-icon"
+          onClick={onClose}
+          aria-label="Cerrar modal"
+        >
           &times;
-        </span>
-        <h2 className="modal-title" style={{ color: isSuccess ? "#38A169" : "#e53e3e" }}>
-          {isSuccess ? `✅ ${title}` : `❌ ${title}`}
-        </h2>
-        <p>{message}</p>
+        </button>
+
+        <div className="modal-status">
+          <span className="status-dot"></span>
+          Postulación recibida
+        </div>
+
+
+        <h2>¡Listo!</h2>
+
+        <p>
+          Tu postulación fue enviada correctamente.
+          Gracias por participar.
+        </p>
+
+        <button className="modal-button" onClick={onClose}>
+          Entendido
+        </button>
       </div>
     </div>
   );

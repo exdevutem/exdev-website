@@ -1,0 +1,1012 @@
+
+
+/* =========================================================
+   1. ROOT Y VARIABLES DE TEMA
+========================================================= */
+
+.about-root {
+  --accent: #ffffff;
+  --accent-2: #65428A;
+  --accent-3: #0097A9;
+  --text: #f1eef5;
+  --subtext: #bdb5c5;
+  --card: rgba(255, 255, 255, 0.045);
+  --card-hover: rgba(255, 255, 255, 0.075);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(101, 66, 138, 0.45);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --timeline-bg: rgba(255, 255, 255, 0.045);
+
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 5rem;
+
+  color: var(--text);
+  background: transparent;
+
+  overflow-x: clip;
+}
+
+/* MODO CLARO */
+
+body.light .about-root {
+  --accent: #65428A;
+  --accent-2: #65428A;
+  --accent-3: #0097A9;
+  --text: #1d1721;
+  --subtext: #625b67;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --border: rgba(101, 66, 138, 0.14);
+  --border-accent: rgba(101, 66, 138, 0.28);
+  --shadow: rgba(30, 15, 40, 0.10);
+  --timeline-bg: #ffffff;
+
+  background: transparent;
+}
+
+/* =========================================================
+   3. HERO — MINI SOBRE NOSOTROS
+========================================================= */
+
+.about-root .mini-nosotros {
+  position: relative;
+  z-index: 1;
+
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 3rem;
+
+  text-align: center;
+
+  animation: aboutFadeUp 0.7s ease both;
+}
+
+.about-root .mini-nosotros::before {
+  content: "EXDEV · DESARROLLO EXPERIMENTAL";
+
+  display: inline-block;
+  margin-bottom: 1.3rem;
+  padding: 0.45rem 0.9rem;
+
+  border-radius: 999px;
+  border: 1px solid rgba(0, 151, 169, 0.30);
+  background: rgba(0, 151, 169, 0.07);
+
+  color: #56d9e8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* =========================================================
+   4. TÍTULOS
+========================================================= */
+
+.about-root .section-title,
+.about-root .section-title5 {
+  position: relative;
+
+  margin: 0 0 1.2rem;
+
+  color: var(--accent);
+  text-align: center;
+
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.about-root .section-title::after,
+.about-root .section-title5::after {
+  content: "";
+
+  display: block;
+  width: 55px;
+  height: 3px;
+
+  margin: 0.9rem auto 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    var(--accent-2),
+    var(--accent-3)
+  );
+}
+
+/* =========================================================
+   5. TEXTO INTRODUCTORIO
+========================================================= */
+
+.about-root .section-summary {
+  max-width: 780px;
+  margin: 0 auto;
+
+  color: var(--subtext);
+  text-align: center;
+
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   6. BENEFICIOS
+========================================================= */
+
+.about-root .benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 1rem;
+
+  max-width: 850px;
+  margin: 2.5rem auto 0;
+}
+
+.about-root .benefit-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 105px;
+  padding: 1rem;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--card);
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-root .benefit-item:hover {
+  transform: translateY(-5px);
+
+  background: var(--card-hover);
+  border-color: rgba(0, 151, 169, 0.35);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.20),
+    0 0 25px rgba(0, 151, 169, 0.08);
+}
+
+/* =========================================================
+   7. FILOSOFÍA Y CÓMO FUNCIONAMOS
+========================================================= */
+
+.about-root .summary {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 1.5rem;
+
+  max-width: 1100px;
+  margin: 1rem auto 0;
+  padding: 2rem 1.5rem;
+
+  animation: aboutFadeUp 0.8s ease 0.1s both;
+}
+
+/* =========================================================
+   8. TARJETAS GENERALES
+========================================================= */
+
+.about-root .card {
+  position: relative;
+
+  padding: 2rem;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(101, 66, 138, 0.08),
+      rgba(0, 151, 169, 0.025)
+    ),
+    var(--card);
+
+  box-shadow: 0 15px 45px var(--shadow);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-root .card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  border-radius: 20px 20px 0 0;
+
+  background: linear-gradient(
+    90deg,
+    var(--accent-2),
+    var(--accent-3)
+  );
+
+  opacity: 0.8;
+}
+
+.about-root .card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--border-accent);
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.30),
+    0 0 30px rgba(101, 66, 138, 0.08);
+}
+
+.about-root .card h2 {
+  margin: 0 0 1rem;
+
+  color: var(--accent);
+  font-size: 1.45rem;
+}
+
+.about-root .card p {
+  margin: 0;
+
+  color: var(--subtext);
+  line-height: 1.75;
+}
+
+/* =========================================================
+   9. CÓMO FUNCIONAMOS
+========================================================= */
+
+.about-root .how-we-work ol {
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+  counter-reset: work;
+}
+
+.about-root .how-we-work li {
+  position: relative;
+
+  margin: 1rem 0;
+  padding-left: 2.5rem;
+
+  color: var(--subtext);
+  line-height: 1.6;
+}
+
+.about-root .how-we-work li::before {
+  counter-increment: work;
+  content: counter(work, decimal-leading-zero);
+
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent-2),
+    var(--accent-3)
+  );
+
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.about-root .how-we-work strong {
+  color: var(--text);
+}
+
+/* =========================================================
+   10. CULTURA
+========================================================= */
+
+.about-root .culture {
+  position: relative;
+  z-index: 1;
+
+  max-width: 1150px;
+  margin: 3rem auto 0;
+  padding: 3rem 1.5rem;
+
+  animation: aboutFadeUp 0.8s ease 0.2s both;
+}
+
+.about-root .culture-intro {
+  max-width: 820px;
+  margin: 0 auto 1.4rem;
+
+  color: var(--subtext);
+  text-align: center;
+
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.about-root .culture-intro strong {
+  color: var(--text);
+}
+
+/* =========================================================
+   11. GRID DE CULTURA
+========================================================= */
+
+.about-root .culture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* =========================================================
+   12. VALUE CARDS
+========================================================= */
+
+.about-root .value-card {
+  position: relative;
+
+  min-height: 190px;
+  padding: 1.7rem;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--card);
+
+  box-shadow: 0 10px 30px var(--shadow);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-root .value-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50px;
+  right: -50px;
+
+  width: 100px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  background: rgba(101, 66, 138, 0.18);
+  filter: blur(10px);
+}
+
+.about-root .value-card:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(0, 151, 169, 0.35);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(0, 151, 169, 0.07);
+}
+
+.about-root .value-card h3 {
+  position: relative;
+
+  margin: 0 0 0.7rem;
+
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.about-root .value-card p {
+  position: relative;
+
+  margin: 0;
+
+  color: var(--subtext);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   13. ICONOS DE CULTURA
+========================================================= */
+
+.about-root .value-icon {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: 1rem;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent-2),
+    var(--accent-3)
+  );
+
+  box-shadow: 0 8px 20px rgba(0, 151, 169, 0.18);
+}
+
+.about-root .value-icon::after {
+  content: "✦";
+
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   14. NUESTRA HISTORIA
+========================================================= */
+
+.about-root .history {
+  position: relative;
+  z-index: 1;
+
+  max-width: 1000px;
+  margin: 2rem auto 0;
+  padding: 3rem 1.5rem;
+}
+
+/* =========================================================
+   15. TIMELINE
+========================================================= */
+
+.about-root .timeline {
+  position: relative;
+
+  margin-top: 3rem;
+  padding: 1rem 0 2rem;
+}
+
+.about-root .timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  width: 2px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent-2),
+    var(--accent-3),
+    transparent
+  );
+}
+
+/* =========================================================
+   16. MILESTONES
+========================================================= */
+
+.about-root .milestone {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  width: 50%;
+  gap: 1rem;
+
+  margin: 0 0 3rem;
+  padding: 0 2rem;
+}
+
+.about-root .milestone.left {
+  flex-direction: row;
+  margin-right: auto;
+
+  text-align: right;
+}
+
+.about-root .milestone.right {
+  flex-direction: row-reverse;
+  margin-left: 50%;
+
+  text-align: left;
+}
+
+/* =========================================================
+   17. DOTS
+========================================================= */
+
+.about-root .dot {
+  position: absolute;
+
+  top: 25px;
+
+  width: 15px;
+  height: 15px;
+
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent-2),
+    var(--accent-3)
+  );
+
+  box-shadow:
+    0 0 0 3px rgba(101, 66, 138, 0.20),
+    0 0 18px rgba(0, 151, 169, 0.35);
+
+  z-index: 2;
+}
+
+.about-root .milestone.left .dot {
+  right: -7px;
+}
+
+.about-root .milestone.right .dot {
+  left: -7px;
+}
+
+/* =========================================================
+   18. CONTENIDO DE HISTORIA
+========================================================= */
+
+.about-root .milestone-content {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(101, 66, 138, 0.08),
+      rgba(0, 151, 169, 0.025)
+    ),
+    var(--timeline-bg);
+
+  color: var(--text);
+
+  box-shadow: 0 12px 35px var(--shadow);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-root .milestone-content:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--border-accent);
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.about-root .milestone-content p {
+  margin: 0;
+
+  color: var(--subtext);
+  line-height: 1.65;
+}
+
+/* =========================================================
+   19. AÑOS
+========================================================= */
+
+.about-root .year {
+  display: inline-block;
+
+  margin-bottom: 0.35rem;
+
+  color: #55d7e6;
+
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   20. TÍTULOS DE HISTORIA
+========================================================= */
+
+.about-root .milestone-title {
+  margin: 0 0 0.7rem;
+
+  color: var(--text);
+
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* =========================================================
+   21. IMÁGENES DE HISTORIA
+========================================================= */
+
+.about-root .timeline-card-img {
+  display: block;
+
+  max-width: 100%;
+
+  object-fit: cover;
+
+  margin-bottom: 1rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.about-root .timeline-card-img.rectangular {
+  width: 120px;
+  height: 80px;
+}
+
+.about-root .timeline-card-img.square {
+  width: 85px;
+  height: 85px;
+
+  border-radius: 15px;
+}
+
+.about-root .milestone.left .timeline-card-img {
+  margin-left: auto;
+}
+
+.about-root .milestone.right .timeline-card-img {
+  margin-right: auto;
+}
+
+/* =========================================================
+   22. CTA
+========================================================= */
+
+.about-root .cta {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 4rem 1.5rem;
+}
+
+.about-root .cta-card {
+  width: min(700px, 100%);
+
+  padding: 2.5rem;
+
+  border: 1px solid rgba(101, 66, 138, 0.3);
+  border-radius: 24px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(101, 66, 138, 0.15),
+      rgba(0, 151, 169, 0.08)
+    ),
+    var(--card);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   23. BOTONES
+========================================================= */
+
+.about-root .btn {
+  padding: 0.8rem 1.25rem;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.about-root .btn.primary {
+  position: relative;
+
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    #65428A 0%,
+    #0097A9 100%
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+}
+
+.about-root .btn.primary:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(0, 151, 169, 0.15);
+}
+
+.about-root .btn.secondary {
+  border: 1px solid rgba(101, 66, 138, 0.55);
+
+  background: transparent;
+  color: var(--accent);
+}
+
+.about-root .btn.secondary:hover {
+  transform: translateY(-3px);
+
+  background: rgba(101, 66, 138, 0.12);
+
+  border-color: var(--accent-2);
+}
+
+/* =========================================================
+   24. ACCIONES CTA
+========================================================= */
+
+.about-root .cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* =========================================================
+   25. ACCESIBILIDAD
+========================================================= */
+
+.about-root button:focus-visible,
+.about-root .btn:focus-visible,
+.about-root a:focus-visible {
+  outline: 2px solid #56d9e8;
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   26. ANIMACIONES
+========================================================= */
+
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   27. REDUCIR MOVIMIENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-root *,
+  .about-root *::before,
+  .about-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   28. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .about-root .mini-nosotros {
+    padding-top: 4.5rem;
+  }
+
+  .about-root .summary {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .about-root .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-root .culture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-root .history {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* =========================================================
+   29. RESPONSIVE — MÓVIL
+========================================================= */
+
+@media (max-width: 650px) {
+  .about-root .mini-nosotros {
+    padding: 4rem 1.2rem 2rem;
+  }
+
+  .about-root .section-title,
+  .about-root .section-title5 {
+    font-size: 1.8rem;
+  }
+
+  .about-root .section-summary {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .about-root .benefits {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .about-root .benefit-item {
+    min-height: 75px;
+  }
+
+  .about-root .summary {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .about-root .card {
+    padding: 1.5rem;
+  }
+
+  .about-root .culture {
+    padding: 2.5rem 1rem;
+  }
+
+  .about-root .culture-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .about-root .value-card {
+    min-height: auto;
+  }
+
+  /* Timeline móvil */
+
+  .about-root .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .about-root .timeline::before {
+    left: 8px;
+    transform: none;
+  }
+
+  .about-root .milestone,
+  .about-root .milestone.left,
+  .about-root .milestone.right {
+    width: 100%;
+
+    margin: 0 0 2rem;
+    padding: 0 0 0 2rem;
+
+    flex-direction: row;
+
+    text-align: left;
+  }
+
+  .about-root .milestone.left .dot,
+  .about-root .milestone.right .dot {
+    left: 0;
+    right: auto;
+  }
+
+  .about-root .milestone-content {
+    padding: 1.2rem;
+  }
+
+  .about-root .milestone.left .timeline-card-img,
+  .about-root .milestone.right .timeline-card-img {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .about-root .timeline-card-img.rectangular {
+    width: 110px;
+    height: 74px;
+  }
+
+  .about-root .timeline-card-img.square {
+    width: 75px;
+    height: 75px;
+  }
+
+  /* CTA móvil */
+
+  .about-root .cta {
+    padding: 3rem 1rem;
+  }
+
+  .about-root .cta-card {
+    padding: 2rem 1.3rem;
+  }
+
+  .about-root .cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .about-root .cta-actions .btn {
+    width: 100%;
+  }
+}
